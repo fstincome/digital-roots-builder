@@ -36,9 +36,9 @@ export function expandContent(flat: Record<string, string>) {
   const root: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(flat)) {
     const parts = key.split(".");
+    if (parts.some(part => ["__proto__", "constructor", "prototype"].includes(part))) continue;
     let target = root;
     for (const part of parts.slice(0, -1)) {
-      if (["__proto__", "constructor", "prototype"].includes(part)) continue;
       const existing = target[part];
       if (!existing || typeof existing !== "object") target[part] = {};
       target = target[part] as Record<string, unknown>;

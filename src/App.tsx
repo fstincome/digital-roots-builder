@@ -19,6 +19,7 @@ import Contact from "@/pages/Contact";
 import Blog from "@/pages/Blog";
 import TechNews from "@/pages/TechNews";
 import Resources from "@/pages/Resources";
+import Countries from "@/pages/Countries";
 import BlogPost from "@/pages/BlogPost";
 import Programs from "@/pages/Programs";
 import ProgramDetail from "@/pages/ProgramDetail";
@@ -68,6 +69,7 @@ const App = () => (
               <Route path="/actualites-tech" element={<TechNews />} />
               <Route path="/ressources" element={<Resources />} />
               <Route path="/explorer" element={<Resources collection="explore" />} />
+              <Route path="/pays" element={<Countries />} />
               {/* Programs hidden from public site */}
               <Route path="/academie" element={<Academy />} />
               <Route path="/portfolio" element={<Portfolio />} />

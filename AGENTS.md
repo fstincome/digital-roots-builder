@@ -1,5 +1,6 @@
 # Architecture rules
 - Public page text is edited as language/key overrides in page_content with server-enforced admin/editor writes; bundled translations remain immutable defaults and the shared provider applies overrides to every page.
+- Dashboard access waits for server-fetched roles before redirecting, so authenticated editors are not rejected while permissions load.
 - Public website collections use the shared Resources page renderer with separate typed datasets and translation namespaces, so collections stay consistent without duplicating presentation.
 - The public Resources navigation entry groups collection links in an accessible dropdown and mobile disclosure, preserving the CMS-controlled parent visibility and ordering.
 - Public navigation grouping is derived from active CMS entries with a shared pure grouping function; child visibility and ordering remain CMS-controlled, and product shortcuts depend on the Services entry being active.
