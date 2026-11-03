@@ -17,6 +17,7 @@ const DashboardSidebar = () => {
   const items = [
     { title: t("dashboard.overview"), url: "/dashboard", icon: LayoutDashboard },
     { title: t("dashboard.articles"), url: "/dashboard/articles", icon: FileText },
+    { title: t("pageEditor.title"), url: "/dashboard/pages", icon: FileText },
     { title: t("dashboard.programs"), url: "/dashboard/programmes", icon: FolderOpen },
     { title: t("dashboard.portfolio"), url: "/dashboard/portfolio", icon: Briefcase },
     { title: t("dashboard.categories"), url: "/dashboard/categories", icon: Tags },

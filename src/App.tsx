@@ -4,6 +4,8 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/hooks/useAuth";
+import { PageContentProvider } from "@/hooks/usePageContent";
+import DashboardPages from "@/pages/dashboard/DashboardPages";
 
 // Layouts
 import PublicLayout from "@/components/PublicLayout";
@@ -17,6 +19,7 @@ import Contact from "@/pages/Contact";
 import Blog from "@/pages/Blog";
 import TechNews from "@/pages/TechNews";
 import Resources from "@/pages/Resources";
+import Countries from "@/pages/Countries";
 import BlogPost from "@/pages/BlogPost";
 import Programs from "@/pages/Programs";
 import ProgramDetail from "@/pages/ProgramDetail";
@@ -48,6 +51,7 @@ const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
+    <PageContentProvider>
     <AuthProvider>
       <TooltipProvider>
         <Toaster />
@@ -65,6 +69,7 @@ const App = () => (
               <Route path="/actualites-tech" element={<TechNews />} />
               <Route path="/ressources" element={<Resources />} />
               <Route path="/explorer" element={<Resources collection="explore" />} />
+              <Route path="/pays" element={<Countries />} />
               {/* Programs hidden from public site */}
               <Route path="/academie" element={<Academy />} />
               <Route path="/portfolio" element={<Portfolio />} />
@@ -90,6 +95,7 @@ const App = () => (
               <Route path="messages" element={<DashboardMessages />} />
               <Route path="newsletter" element={<DashboardNewsletter />} />
               <Route path="menu" element={<DashboardMenu />} />
+              <Route path="pages" element={<DashboardPages />} />
               <Route path="equipe" element={<DashboardTeam />} />
               <Route path="utilisateurs" element={<DashboardUsers />} />
             </Route>
@@ -99,6 +105,7 @@ const App = () => (
         </BrowserRouter>
       </TooltipProvider>
     </AuthProvider>
+    </PageContentProvider>
   </QueryClientProvider>
 );
 

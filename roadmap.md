@@ -1,4 +1,5 @@
 # Tasks
+- [ ] Add dashboard page editing with saved multilingual content and verify publication.
 - [x] Correct SIGHT Core and BitLibera images for Vercel and verify their loading.
 - [x] Integrate the supplied toolbox websites into Resources without duplicates and verify all seven languages.
 - [x] Add the 50 exploration websites with localized descriptions and categories.

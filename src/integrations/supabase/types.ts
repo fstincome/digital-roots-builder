@@ -278,6 +278,27 @@ export type Database = {
         }
         Relationships: []
       }
+      page_content: {
+        Row: {
+          key: string
+          language: string
+          updated_at: string
+          value: string
+        }
+        Insert: {
+          key: string
+          language: string
+          updated_at?: string
+          value: string
+        }
+        Update: {
+          key?: string
+          language?: string
+          updated_at?: string
+          value?: string
+        }
+        Relationships: []
+      }
       portfolios: {
         Row: {
           created_at: string
