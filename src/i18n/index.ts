@@ -10,21 +10,33 @@ import es from "./locales/es.json";
 import it from "./locales/it.json";
 import ja from "./locales/ja.json";
 import { countryTranslations } from "./countryTranslations";
+import { pageEditorTranslations } from "./pageEditorTranslations";
+
+export const originalTranslations = {
+  en: { ...en, countries: countryTranslations.en, pageEditor: pageEditorTranslations.en },
+  fr: { ...fr, countries: countryTranslations.fr, pageEditor: pageEditorTranslations.fr },
+  sw: { ...sw, countries: countryTranslations.sw, pageEditor: pageEditorTranslations.sw },
+  de: { ...de, countries: countryTranslations.de, pageEditor: pageEditorTranslations.de },
+  es: { ...es, countries: countryTranslations.es, pageEditor: pageEditorTranslations.es },
+  it: { ...it, countries: countryTranslations.it, pageEditor: pageEditorTranslations.it },
+  ja: { ...ja, countries: countryTranslations.ja, pageEditor: pageEditorTranslations.ja },
+};
 
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
     resources: {
-      en: { translation: { ...en, countries: countryTranslations.en } },
-      fr: { translation: { ...fr, countries: countryTranslations.fr } },
-      sw: { translation: { ...sw, countries: countryTranslations.sw } },
-      de: { translation: { ...de, countries: countryTranslations.de } },
-      es: { translation: { ...es, countries: countryTranslations.es } },
-      it: { translation: { ...it, countries: countryTranslations.it } },
-      ja: { translation: { ...ja, countries: countryTranslations.ja } },
+      en: { translation: structuredClone(originalTranslations.en) },
+      fr: { translation: structuredClone(originalTranslations.fr) },
+      sw: { translation: structuredClone(originalTranslations.sw) },
+      de: { translation: structuredClone(originalTranslations.de) },
+      es: { translation: structuredClone(originalTranslations.es) },
+      it: { translation: structuredClone(originalTranslations.it) },
+      ja: { translation: structuredClone(originalTranslations.ja) },
     },
     fallbackLng: "en",
+    react: { bindI18nStore: "added removed" },
     interpolation: { escapeValue: false },
     detection: {
       order: ["localStorage", "navigator"],
