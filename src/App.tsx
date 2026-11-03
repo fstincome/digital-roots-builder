@@ -4,6 +4,8 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/hooks/useAuth";
+import { PageContentProvider } from "@/hooks/usePageContent";
+import DashboardPages from "@/pages/dashboard/DashboardPages";
 
 // Layouts
 import PublicLayout from "@/components/PublicLayout";
@@ -48,6 +50,7 @@ const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
+    <PageContentProvider>
     <AuthProvider>
       <TooltipProvider>
         <Toaster />
@@ -90,6 +93,7 @@ const App = () => (
               <Route path="messages" element={<DashboardMessages />} />
               <Route path="newsletter" element={<DashboardNewsletter />} />
               <Route path="menu" element={<DashboardMenu />} />
+              <Route path="pages" element={<DashboardPages />} />
               <Route path="equipe" element={<DashboardTeam />} />
               <Route path="utilisateurs" element={<DashboardUsers />} />
             </Route>
@@ -99,6 +103,7 @@ const App = () => (
         </BrowserRouter>
       </TooltipProvider>
     </AuthProvider>
+    </PageContentProvider>
   </QueryClientProvider>
 );
 
