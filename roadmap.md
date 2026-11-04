@@ -1,4 +1,7 @@
 # Tasks
+- [ ] Finish admin article creation and verify draft/publication flows.
+- [ ] Add editable SIGHT products and shared image-first slideshow on Home and Services.
+- [ ] Verify product administration and slideshow on desktop/mobile.
 - [ ] Add dashboard page editing with saved multilingual content and verify publication.
 - [x] Correct SIGHT Core and BitLibera images for Vercel and verify their loading.
 - [x] Integrate the supplied toolbox websites into Resources without duplicates and verify all seven languages.
