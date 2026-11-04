@@ -424,6 +424,54 @@ export type Database = {
           },
         ]
       }
+      sight_products: {
+        Row: {
+          created_at: string
+          created_by: string
+          description: string
+          description_key: string | null
+          display_order: number
+          id: string
+          image: string
+          is_active: boolean
+          link: string
+          name: string
+          slug: string
+          translations: Json
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by: string
+          description?: string
+          description_key?: string | null
+          display_order?: number
+          id?: string
+          image: string
+          is_active?: boolean
+          link: string
+          name: string
+          slug: string
+          translations?: Json
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          description?: string
+          description_key?: string | null
+          display_order?: number
+          id?: string
+          image?: string
+          is_active?: boolean
+          link?: string
+          name?: string
+          slug?: string
+          translations?: Json
+          updated_at?: string
+        }
+        Relationships: []
+      }
       team_members: {
         Row: {
           bio: string | null

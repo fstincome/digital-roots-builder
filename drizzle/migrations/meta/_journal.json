@@ -8,6 +8,13 @@
       "when": 1793692507500,
       "tag": "0000_create_page_content",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793770811063,
+      "tag": "0001_sight_products",
+      "breakpoints": true
     }
   ]
 }
