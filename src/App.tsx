@@ -45,6 +45,8 @@ import DashboardCategories from "@/pages/dashboard/DashboardCategories";
 import DashboardMessages from "@/pages/dashboard/DashboardMessages";
 import DashboardNewsletter from "@/pages/dashboard/DashboardNewsletter";
 import DashboardMenu from "@/pages/dashboard/DashboardMenu";
+import DashboardProducts from "@/pages/dashboard/DashboardProducts";
+import ProductEditor from "@/pages/dashboard/ProductEditor";
 import DashboardTeam from "@/pages/dashboard/DashboardTeam";
 
 const queryClient = new QueryClient();
@@ -85,6 +87,8 @@ const App = () => (
             {/* Dashboard */}
             <Route path="/dashboard" element={<DashboardLayout />}>
               <Route index element={<DashboardOverview />} />
+              <Route path="produits" element={<DashboardProducts />} />
+              <Route path="produits/:id" element={<ProductEditor />} />
               <Route path="articles" element={<DashboardArticles />} />
               <Route path="articles/:id" element={<ArticleEditor />} />
               <Route path="programmes" element={<DashboardPrograms />} />

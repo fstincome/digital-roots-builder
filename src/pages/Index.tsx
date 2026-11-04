@@ -1,3 +1,4 @@
+import ProductsSlideshow from "@/components/ProductsSlideshow";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
@@ -9,10 +10,6 @@ import { supabase } from "@/integrations/supabase/client";
 import heroImg from "@/assets/hero-africa-tech.jpg";
 import HeroSlideshow from "@/components/HeroSlideshow";
 import SEO from "@/components/SEO";
-import QrToolSection from "@/components/QrToolSection";
-import BitLiberaExchangerSection from "@/components/BitLiberaExchangerSection";
-import CoreProductSection from "@/components/CoreProductSection";
-import LoreSignalSections from "@/components/LoreSignalSections";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -175,13 +172,7 @@ const Index = () => {
         </div>
       </section>
 
-      <CoreProductSection />
-
-      <BitLiberaExchangerSection />
-
-      <QrToolSection />
-
-      <LoreSignalSections />
+      <ProductsSlideshow />
 
 
 

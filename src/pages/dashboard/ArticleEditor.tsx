@@ -1,117 +1,92 @@
-import { useState, useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { supabase } from "@/integrations/supabase/client";
-import { useAuth } from "@/hooks/useAuth";
-import { useToast } from "@/hooks/use-toast";
-import { ArrowLeft, Save } from "lucide-react";
-import { Link } from "react-router-dom";
+import { useState, useEffect } from 'react';
+import { useNavigate, useParams, Link } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { supabase } from '@/integrations/supabase/client';
+import type { Tables } from '@/integrations/supabase/types';
+import { useAuth } from '@/hooks/useAuth';
+import { useToast } from '@/hooks/use-toast';
+import { ArrowLeft, Save, Eye } from 'lucide-react';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
+import ArticleContentEditor from '@/components/ArticleContentEditor';
+import ImageUpload from '@/components/ImageUpload';
+import DOMPurify from 'dompurify';
+import { articleSlug, publicationDate, validateArticle } from '@/lib/articleEditor';
 
 const ArticleEditor = () => {
-  const { id } = useParams();
-  const isNew = !id || id === "new";
-  const navigate = useNavigate();
-  const { user } = useAuth();
-  const { toast } = useToast();
-
-  const [title, setTitle] = useState("");
-  const [slug, setSlug] = useState("");
-  const [excerpt, setExcerpt] = useState("");
-  const [content, setContent] = useState("");
-  const [coverImage, setCoverImage] = useState("");
-  const [status, setStatus] = useState("draft");
-  const [categoryId, setCategoryId] = useState<string>("");
-  const [categories, setCategories] = useState<any[]>([]);
-  const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    supabase.from("categories").select("*").eq("type", "article").order("name").then(({ data }) => setCategories(data || []));
-    if (!isNew) {
-      supabase.from("articles").select("*").eq("id", id).single().then(({ data }) => {
-        if (data) {
-          setTitle(data.title); setSlug(data.slug); setExcerpt(data.excerpt || "");
-          setContent(data.content || ""); setCoverImage(data.cover_image || "");
-          setStatus(data.status); setCategoryId(data.category_id || "");
-        }
-      });
+ const { id } = useParams();
+ const isNew = !id || id === 'new';
+ const navigate = useNavigate();
+ const { user } = useAuth();
+ const { toast } = useToast();
+ const [title, setTitle] = useState('');
+ const [slug, setSlug] = useState('');
+ const [slugEdited, setSlugEdited] = useState(false);
+ const [excerpt, setExcerpt] = useState('');
+ const [content, setContent] = useState('');
+ const [coverImage, setCoverImage] = useState('');
+ const [publishedAt, setPublishedAt] = useState<string | null>(null);
+ const [categoryId, setCategoryId] = useState('none');
+ const [categories, setCategories] = useState<Tables<'categories'>[]>([]);
+ const [saving, setSaving] = useState(false);
+ const [uploading, setUploading] = useState(false);
+ const [loading, setLoading] = useState(true);
+ const [loadError, setLoadError] = useState('');
+ useEffect(() => {
+  let cancelled = false;
+  const load = async () => {
+   setLoading(true); setLoadError('');
+   try {
+    const { data, error } = await supabase.from('categories').select('*').eq('type', 'article').order('name');
+    if (error) throw error;
+    if (cancelled) return;
+    setCategories(data || []);
+    if (!isNew && id) {
+     const { data: article, error } = await supabase.from('articles').select('*').eq('id', id).single();
+     if (error || !article) throw new Error('Article introuvable ou inaccessible.');
+     if (cancelled) return;
+     setTitle(article.title); setSlug(article.slug); setSlugEdited(true); setExcerpt(article.excerpt || '');
+     setContent(article.content || ''); setCoverImage(article.cover_image || ''); setCategoryId(article.category_id || 'none'); setPublishedAt(article.published_at);
     }
-  }, [id]);
-
-  const generateSlug = (text: string) => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-
-  const handleTitleChange = (val: string) => { setTitle(val); if (isNew) setSlug(generateSlug(val)); };
-
-  const handleSave = async (publishStatus?: string) => {
-    if (!title || !slug) { toast({ title: "Erreur", description: "Le titre et le slug sont requis.", variant: "destructive" }); return; }
-    setLoading(true);
-    const finalStatus = publishStatus || status;
-    const payload = {
-      title, slug, excerpt, content, cover_image: coverImage || null, status: finalStatus,
-      category_id: categoryId || null,
-      published_at: finalStatus === "published" ? new Date().toISOString() : null,
-    };
-
-    let error;
-    if (isNew) {
-      ({ error } = await supabase.from("articles").insert({ ...payload, author_id: user!.id }));
-    } else {
-      ({ error } = await supabase.from("articles").update(payload).eq("id", id));
-    }
-
-    if (error) toast({ title: "Erreur", description: error.message, variant: "destructive" });
-    else { toast({ title: isNew ? "Article créé !" : "Article mis à jour !" }); navigate("/dashboard/articles"); }
-    setLoading(false);
+   } catch (error) { if (!cancelled) setLoadError(error instanceof Error ? error.message : 'Chargement impossible.'); }
+   finally { if (!cancelled) setLoading(false); }
   };
-
-  return (
-    <div className="max-w-3xl">
-      <div className="flex items-center gap-4 mb-6">
-        <Link to="/dashboard/articles" className="text-muted-foreground hover:text-primary"><ArrowLeft size={20} /></Link>
-        <h1 className="text-2xl font-semibold text-foreground">{isNew ? "Nouvel article" : "Modifier l'article"}</h1>
-      </div>
-      <div className="space-y-5">
-        <div>
-          <label className="text-sm font-medium text-foreground mb-1.5 block">Titre</label>
-          <Input value={title} onChange={(e) => handleTitleChange(e.target.value)} placeholder="Titre de l'article" />
-        </div>
-        <div>
-          <label className="text-sm font-medium text-foreground mb-1.5 block">Slug (URL)</label>
-          <Input value={slug} onChange={(e) => setSlug(e.target.value)} placeholder="titre-de-l-article" className="font-mono text-sm" />
-        </div>
-        <div>
-          <label className="text-sm font-medium text-foreground mb-1.5 block">Catégorie</label>
-          <Select value={categoryId} onValueChange={setCategoryId}>
-            <SelectTrigger><SelectValue placeholder="Choisir une catégorie..." /></SelectTrigger>
-            <SelectContent>
-              <SelectItem value="">Aucune</SelectItem>
-              {categories.map(c => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}
-            </SelectContent>
-          </Select>
-        </div>
-        <div>
-          <label className="text-sm font-medium text-foreground mb-1.5 block">Image de couverture (URL)</label>
-          <Input value={coverImage} onChange={(e) => setCoverImage(e.target.value)} placeholder="https://..." />
-        </div>
-        <div>
-          <label className="text-sm font-medium text-foreground mb-1.5 block">Extrait</label>
-          <Textarea value={excerpt} onChange={(e) => setExcerpt(e.target.value)} placeholder="Bref résumé de l'article..." rows={2} />
-        </div>
-        <div>
-          <label className="text-sm font-medium text-foreground mb-1.5 block">Contenu (HTML)</label>
-          <Textarea value={content} onChange={(e) => setContent(e.target.value)} placeholder="<p>Votre contenu ici...</p>" rows={15} className="font-mono text-sm" />
-        </div>
-        <div className="flex gap-3 pt-4">
-          <Button variant="hero" onClick={() => handleSave("published")} disabled={loading}>
-            <Save size={16} className="mr-1" /> {loading ? "..." : "Publier"}
-          </Button>
-          <Button variant="outline" onClick={() => handleSave("draft")} disabled={loading}>Sauvegarder comme brouillon</Button>
-        </div>
-      </div>
-    </div>
-  );
+  void load(); return () => { cancelled = true; };
+ }, [id, isNew]);
+ const handleSave = async (status: 'published' | 'draft') => {
+  if (!user || saving || uploading || loading || loadError) return;
+  const issue = validateArticle(title, slug.trim(), content, status === 'published');
+  if (issue) { toast({ title: 'Erreur', description: issue, variant: 'destructive' }); return; }
+  setSaving(true);
+  try {
+   const payload = { title: title.trim(), slug: slug.trim(), excerpt: excerpt.trim(), content: DOMPurify.sanitize(content), cover_image: coverImage.trim() || null, status, category_id: categoryId === 'none' ? null : categoryId, published_at: publicationDate(status, publishedAt, new Date().toISOString()) };
+   const { error } = isNew ? await supabase.from('articles').insert({ ...payload, author_id: user.id }) : await supabase.from('articles').update(payload).eq('id', id);
+   if (error) { toast({ title: 'Erreur', description: error.code === '23505' ? 'Cette adresse existe déjà. Choisissez une autre adresse.' : error.message, variant: 'destructive' }); return; }
+   toast({ title: status === 'published' ? 'Article publié !' : 'Brouillon enregistré !' }); navigate('/dashboard/articles');
+  } catch (error) { toast({ title: 'Erreur', description: error instanceof Error ? error.message : 'Enregistrement impossible.', variant: 'destructive' }); }
+  finally { setSaving(false); }
+ };
+ if (loading) return <p role="status">Chargement…</p>;
+ if (loadError) return <div role="alert" className="space-y-4"><p>{loadError}</p><Button variant="outline" asChild><Link to="/dashboard/articles">Retour aux articles</Link></Button></div>;
+ return <div className="max-w-3xl">
+  <div className="flex items-center gap-4 mb-6"><Button variant="ghost" size="icon" aria-label="Retour aux articles" asChild><Link to="/dashboard/articles"><ArrowLeft size={20} /></Link></Button><h1 className="text-2xl font-semibold">{isNew ? 'Nouvel article' : 'Modifier l’article'}</h1></div>
+  <div className="space-y-5">
+   <div><Label htmlFor="article-title">Titre</Label><Input id="article-title" value={title} onChange={e => { setTitle(e.target.value); if (isNew && !slugEdited) setSlug(articleSlug(e.target.value)); }} /></div>
+   <div><Label htmlFor="article-slug">Adresse de l’article</Label><Input id="article-slug" value={slug} onChange={e => { setSlug(e.target.value); setSlugEdited(true); }} className="font-mono text-sm" /></div>
+   <div><Label htmlFor="article-category">Catégorie</Label><Select value={categoryId} onValueChange={setCategoryId}><SelectTrigger id="article-category"><SelectValue placeholder="Choisir une catégorie" /></SelectTrigger><SelectContent><SelectItem value="none">Aucune</SelectItem>{categories.map(category => <SelectItem key={category.id} value={category.id}>{category.name}</SelectItem>)}</SelectContent></Select></div>
+   <ImageUpload value={coverImage} onChange={setCoverImage} folder="articles" onBusyChange={setUploading} />
+   <div><Label htmlFor="article-excerpt">Extrait</Label><Textarea id="article-excerpt" value={excerpt} onChange={e => setExcerpt(e.target.value)} rows={2} /></div>
+   <Tabs defaultValue="visual">
+    <TabsList className="mb-3"><TabsTrigger value="visual">Rédiger</TabsTrigger><TabsTrigger value="html">HTML</TabsTrigger><TabsTrigger value="preview"><Eye size={14} className="mr-2" />Aperçu</TabsTrigger></TabsList>
+    <TabsContent value="visual"><ArticleContentEditor value={content} onChange={setContent} /></TabsContent>
+    <TabsContent value="html"><Label htmlFor="article-html">Contenu HTML</Label><Textarea id="article-html" value={content} onChange={e => setContent(e.target.value)} rows={15} className="font-mono text-sm" /></TabsContent>
+    <TabsContent value="preview"><article className="border-y border-border py-6 space-y-4">{coverImage && <img src={coverImage} alt={title} className="w-full aspect-video object-cover" />}<h2 className="text-2xl break-words">{title}</h2><p className="text-muted-foreground">{excerpt}</p><div className="prose dark:prose-invert max-w-none break-words" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(content) }} /></article></TabsContent>
+   </Tabs>
+   <div className="flex flex-wrap gap-3 pt-4"><Button variant="hero" onClick={() => handleSave('published')} disabled={saving || uploading}><Save size={16} className="mr-2" />{saving ? 'Enregistrement…' : 'Publier'}</Button><Button variant="outline" onClick={() => handleSave('draft')} disabled={saving || uploading}>Sauvegarder comme brouillon</Button></div>
+  </div>
+ </div>;
 };
-
 export default ArticleEditor;

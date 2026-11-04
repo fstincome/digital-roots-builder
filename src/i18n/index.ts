@@ -10,16 +10,17 @@ import es from "./locales/es.json";
 import it from "./locales/it.json";
 import ja from "./locales/ja.json";
 import { countryTranslations } from "./countryTranslations";
+import { productTranslations } from "./productTranslations";
 import { pageEditorTranslations } from "./pageEditorTranslations";
 
 export const originalTranslations = {
-  en: { ...en, countries: countryTranslations.en, pageEditor: pageEditorTranslations.en },
-  fr: { ...fr, countries: countryTranslations.fr, pageEditor: pageEditorTranslations.fr },
-  sw: { ...sw, countries: countryTranslations.sw, pageEditor: pageEditorTranslations.sw },
-  de: { ...de, countries: countryTranslations.de, pageEditor: pageEditorTranslations.de },
-  es: { ...es, countries: countryTranslations.es, pageEditor: pageEditorTranslations.es },
-  it: { ...it, countries: countryTranslations.it, pageEditor: pageEditorTranslations.it },
-  ja: { ...ja, countries: countryTranslations.ja, pageEditor: pageEditorTranslations.ja },
+  en: { ...en, countries: countryTranslations.en, pageEditor: pageEditorTranslations.en, products: productTranslations.en },
+  fr: { ...fr, countries: countryTranslations.fr, pageEditor: pageEditorTranslations.fr, products: productTranslations.fr },
+  sw: { ...sw, countries: countryTranslations.sw, pageEditor: pageEditorTranslations.sw, products: productTranslations.sw },
+  de: { ...de, countries: countryTranslations.de, pageEditor: pageEditorTranslations.de, products: productTranslations.de },
+  es: { ...es, countries: countryTranslations.es, pageEditor: pageEditorTranslations.es, products: productTranslations.es },
+  it: { ...it, countries: countryTranslations.it, pageEditor: pageEditorTranslations.it, products: productTranslations.it },
+  ja: { ...ja, countries: countryTranslations.ja, pageEditor: pageEditorTranslations.ja, products: productTranslations.ja },
 };
 
 i18n

@@ -1,3 +1,4 @@
+import DOMPurify from "dompurify";
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -45,7 +46,7 @@ const BlogPost = () => {
           </div>
           <h1 className="text-3xl md:text-4xl font-semibold text-foreground mb-4">{article.title}</h1>
           <LikesShareBar articleId={article.id} title={article.title} />
-          <div className="prose prose-invert max-w-none text-muted-foreground leading-relaxed" dangerouslySetInnerHTML={{ __html: article.content || "" }} />
+          <div className="prose prose-invert max-w-none text-muted-foreground leading-relaxed" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(article.content || "") }} />
           <CommentsSection articleId={article.id} />
         </motion.div>
       </div>
