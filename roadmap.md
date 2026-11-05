@@ -1,8 +1,8 @@
 # Tasks
-- [ ] Finish admin article creation and verify draft/publication flows.
-- [ ] Add editable SIGHT products and shared image-first slideshow on Home and Services.
-- [ ] Verify product administration and slideshow on desktop/mobile.
-- [ ] Add dashboard page editing with saved multilingual content and verify publication.
+- [x] Finish admin article creation and verify draft/publication flows.
+- [x] Add editable SIGHT products and shared image-first slideshow on Home and Services.
+- [x] Verify product administration and slideshow on desktop/mobile.
+- [x] Add dashboard page editing with saved multilingual content and verify publication.
 - [x] Correct SIGHT Core and BitLibera images for Vercel and verify their loading.
 - [x] Integrate the supplied toolbox websites into Resources without duplicates and verify all seven languages.
 - [x] Add the 50 exploration websites with localized descriptions and categories.
@@ -12,5 +12,5 @@
 - [x] Present SIGHT Core on Home and Services alongside existing products.
 - [x] Verify product links and grouped navigation.
 - [x] Add CHAZIZOU GROUP SPRL to the portfolio with blurred screenshot and 7-language translations.
-- [ ] Add country facts under Resources with search, filters, source attribution and seven-language labels.
-- [ ] Verify country facts and menu navigation on desktop and mobile.
+- [x] Add country facts under Resources with search, filters, source attribution and seven-language labels.
+- [x] Verify country facts and menu navigation on desktop and mobile.
