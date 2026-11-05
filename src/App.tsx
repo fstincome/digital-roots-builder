@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -5,7 +6,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/hooks/useAuth";
 import { PageContentProvider } from "@/hooks/usePageContent";
-import DashboardPages from "@/pages/dashboard/DashboardPages";
+const DashboardPages = lazy(() => import("@/pages/dashboard/DashboardPages"));
 
 // Layouts
 import PublicLayout from "@/components/PublicLayout";
@@ -33,9 +34,9 @@ import ResetPassword from "@/pages/ResetPassword";
 import NotFound from "@/pages/NotFound";
 
 // Dashboard pages
-import DashboardOverview from "@/pages/dashboard/DashboardOverview";
-import DashboardArticles from "@/pages/dashboard/DashboardArticles";
-import ArticleEditor from "@/pages/dashboard/ArticleEditor";
+const DashboardOverview = lazy(() => import("@/pages/dashboard/DashboardOverview"));
+const DashboardArticles = lazy(() => import("@/pages/dashboard/DashboardArticles"));
+const ArticleEditor = lazy(() => import("@/pages/dashboard/ArticleEditor"));
 import DashboardPrograms from "@/pages/dashboard/DashboardPrograms";
 import ProgramEditor from "@/pages/dashboard/ProgramEditor";
 import DashboardUsers from "@/pages/dashboard/DashboardUsers";
@@ -46,7 +47,7 @@ import DashboardMessages from "@/pages/dashboard/DashboardMessages";
 import DashboardNewsletter from "@/pages/dashboard/DashboardNewsletter";
 import DashboardMenu from "@/pages/dashboard/DashboardMenu";
 import DashboardProducts from "@/pages/dashboard/DashboardProducts";
-import ProductEditor from "@/pages/dashboard/ProductEditor";
+const ProductEditor = lazy(() => import("@/pages/dashboard/ProductEditor"));
 import DashboardTeam from "@/pages/dashboard/DashboardTeam";
 
 const queryClient = new QueryClient();
@@ -59,6 +60,7 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
+          <Suspense fallback={<p role="status" className="p-6 text-foreground">Chargement…</p>}>
           <Routes>
             {/* Public pages */}
             <Route element={<PublicLayout />}>
@@ -106,6 +108,7 @@ const App = () => (
 
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </Suspense>
         </BrowserRouter>
       </TooltipProvider>
     </AuthProvider>
