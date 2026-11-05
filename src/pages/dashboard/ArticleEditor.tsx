@@ -63,7 +63,7 @@ const ArticleEditor = () => {
   setSaving(true);
   try {
    const payload = { title: title.trim(), slug: slug.trim(), excerpt: excerpt.trim(), content: DOMPurify.sanitize(content), cover_image: coverImage.trim() || null, status, category_id: categoryId === 'none' ? null : categoryId, published_at: publicationDate(status, publishedAt, new Date().toISOString()) };
-   const { error } = isNew ? await supabase.from('articles').insert({ ...payload, author_id: user.id }) : await supabase.from('articles').update(payload).eq('id', id);
+   const { error } = isNew ? await supabase.from('articles').insert({ ...payload, author_id: user.id }).select('id').single() : await supabase.from('articles').update(payload).eq('id', id).select('id').single();
    if (error) { toast({ title: 'Erreur', description: error.code === '23505' ? 'Cette adresse existe déjà. Choisissez une autre adresse.' : error.message, variant: 'destructive' }); return; }
    toast({ title: status === 'published' ? 'Article publié !' : 'Brouillon enregistré !' }); navigate('/dashboard/articles');
   } catch (error) { toast({ title: 'Erreur', description: error instanceof Error ? error.message : 'Enregistrement impossible.', variant: 'destructive' }); }

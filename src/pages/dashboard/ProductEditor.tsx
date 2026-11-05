@@ -61,7 +61,7 @@ export default function ProductEditor() {
   setSaving(true);
   try {
    const payload = { name: name.trim(), slug: slug || articleSlug(name) || `produit-${crypto.randomUUID()}`, image: image.trim(), link: link.trim(), description: descriptions.fr.trim(), description_key: null, translations: descriptions, display_order: order, is_active: active };
-   const { error } = isNew ? await supabase.from('sight_products').insert({ ...payload, created_by: user.id }) : await supabase.from('sight_products').update(payload).eq('id', id);
+   const { error } = isNew ? await supabase.from('sight_products').insert({ ...payload, created_by: user.id }).select('id').single() : await supabase.from('sight_products').update(payload).eq('id', id).select('id').single();
    if (error) throw error;
    await client.invalidateQueries({ queryKey: ['sight-products'] });
    toast.success('Produit enregistré.'); navigate('/dashboard/produits');
