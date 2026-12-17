@@ -1,7 +1,7 @@
 # Tasks
-- [ ] Add dashboard-managed partners with secure public visibility rules.
-- [ ] Add a multilingual, accessible scrolling partner logo section to the homepage.
-- [ ] Verify partner creation, editing, visibility, deletion and homepage display on desktop and mobile.
+- [x] Add dashboard-managed partners with secure public visibility rules.
+- [x] Add a multilingual, accessible scrolling partner logo section to the homepage.
+- [x] Verify partner creation, editing, visibility, deletion and homepage display on desktop and mobile.
 - [x] Finish admin article creation and verify draft/publication flows.
 - [x] Add editable SIGHT products and shared image-first slideshow on Home and Services.
 - [x] Verify product administration and slideshow on desktop/mobile.
