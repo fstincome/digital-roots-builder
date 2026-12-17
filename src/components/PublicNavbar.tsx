@@ -18,6 +18,7 @@ const DEFAULT_ITEMS = [
   { label_key: "nav.hosting", path: "/hebergement" },
   { label_key: "nav.academy", path: "/academie" },
   { label_key: "nav.portfolio", path: "/portfolio" },
+  { label_key: "nav.partners", path: "/#partenaires" },
   { label_key: "nav.bitcoin", path: "/bitcoin" },
   { label_key: "nav.blog", path: "/blog" },
   { label_key: "nav.techNews", path: "/actualites-tech" },
@@ -34,7 +35,10 @@ const PublicNavbar = () => {
   const { t } = useTranslation();
   const [menuEntries, setMenuEntries] = useState<PublicMenuEntry[]>(DEFAULT_ITEMS);
   const navItems = groupPublicNavigation(menuEntries);
-  const isActive = (path: string) => location.pathname === path.split("#")[0];
+  const isActive = (path: string) => {
+    const [base, hash] = path.split("#");
+    return hash ? location.pathname === base && location.hash === `#${hash}` : location.pathname === base;
+  };
 
   useEffect(() => {
     setMobileOpen(false);
