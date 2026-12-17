@@ -30,6 +30,7 @@ export type Database = {
           updated_at: string
           views: number
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           category_id?: string | null
@@ -79,6 +80,7 @@ export type Database = {
           slug: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -108,6 +110,7 @@ export type Database = {
           program_id: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           article_id?: string | null
           author_name?: string | null
@@ -162,6 +165,7 @@ export type Database = {
           message: string
           subject: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -190,6 +194,7 @@ export type Database = {
           program_id: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           article_id?: string | null
           created_at?: string
@@ -232,6 +237,7 @@ export type Database = {
           position: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -262,6 +268,7 @@ export type Database = {
           is_active: boolean
           language: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -285,6 +292,7 @@ export type Database = {
           updated_at: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           language: string
@@ -310,6 +318,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
@@ -343,6 +352,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string | null
@@ -382,6 +392,7 @@ export type Database = {
           updated_at: string
           views: number
         }
+        ComputedFields: never
         Insert: {
           category_id?: string | null
           content?: string | null
@@ -437,9 +448,10 @@ export type Database = {
           link: string
           name: string
           slug: string
-          translations: Json
+          translations: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
@@ -452,7 +464,7 @@ export type Database = {
           link: string
           name: string
           slug: string
-          translations?: Json
+          translations?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
@@ -467,7 +479,7 @@ export type Database = {
           link?: string
           name?: string
           slug?: string
-          translations?: Json
+          translations?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: []
@@ -488,6 +500,7 @@ export type Database = {
           skills: string[] | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bio?: string | null
           created_at?: string
@@ -533,8 +546,9 @@ export type Database = {
           summary: string | null
           title: string
           translated_at: string | null
-          translations: Json
+          translations: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           guid: string
@@ -547,7 +561,7 @@ export type Database = {
           summary?: string | null
           title: string
           translated_at?: string | null
-          translations?: Json
+          translations?: NonNullable<Json>
         }
         Update: {
           created_at?: string
@@ -561,7 +575,7 @@ export type Database = {
           summary?: string | null
           title?: string
           translated_at?: string | null
-          translations?: Json
+          translations?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -573,6 +587,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           lease_until?: string | null
           message?: string | null
@@ -595,6 +610,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
@@ -617,6 +633,7 @@ export type Database = {
           page: string | null
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           country?: string | null
