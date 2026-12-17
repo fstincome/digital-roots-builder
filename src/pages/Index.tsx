@@ -1,4 +1,5 @@
 import ProductsSlideshow from "@/components/ProductsSlideshow";
+import PartnersMarquee from "@/components/PartnersMarquee";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
@@ -173,6 +174,8 @@ const Index = () => {
       </section>
 
       <ProductsSlideshow />
+
+      <PartnersMarquee />
 
 
 

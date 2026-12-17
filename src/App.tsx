@@ -48,6 +48,8 @@ import DashboardNewsletter from "@/pages/dashboard/DashboardNewsletter";
 import DashboardMenu from "@/pages/dashboard/DashboardMenu";
 import DashboardProducts from "@/pages/dashboard/DashboardProducts";
 const ProductEditor = lazy(() => import("@/pages/dashboard/ProductEditor"));
+const DashboardPartners = lazy(() => import("@/pages/dashboard/DashboardPartners"));
+const PartnerEditor = lazy(() => import("@/pages/dashboard/PartnerEditor"));
 import DashboardTeam from "@/pages/dashboard/DashboardTeam";
 
 const queryClient = new QueryClient();
@@ -91,6 +93,8 @@ const App = () => (
               <Route index element={<DashboardOverview />} />
               <Route path="produits" element={<DashboardProducts />} />
               <Route path="produits/:id" element={<ProductEditor />} />
+              <Route path="partenaires" element={<DashboardPartners />} />
+              <Route path="partenaires/:id" element={<PartnerEditor />} />
               <Route path="articles" element={<DashboardArticles />} />
               <Route path="articles/:id" element={<ArticleEditor />} />
               <Route path="programmes" element={<DashboardPrograms />} />

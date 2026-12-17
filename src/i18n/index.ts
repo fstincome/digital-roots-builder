@@ -12,15 +12,16 @@ import ja from "./locales/ja.json";
 import { countryTranslations } from "./countryTranslations";
 import { productTranslations } from "./productTranslations";
 import { pageEditorTranslations } from "./pageEditorTranslations";
+import { partnerTranslations } from "./partnerTranslations";
 
 export const originalTranslations = {
-  en: { ...en, countries: countryTranslations.en, pageEditor: pageEditorTranslations.en, products: productTranslations.en },
-  fr: { ...fr, countries: countryTranslations.fr, pageEditor: pageEditorTranslations.fr, products: productTranslations.fr },
-  sw: { ...sw, countries: countryTranslations.sw, pageEditor: pageEditorTranslations.sw, products: productTranslations.sw },
-  de: { ...de, countries: countryTranslations.de, pageEditor: pageEditorTranslations.de, products: productTranslations.de },
-  es: { ...es, countries: countryTranslations.es, pageEditor: pageEditorTranslations.es, products: productTranslations.es },
-  it: { ...it, countries: countryTranslations.it, pageEditor: pageEditorTranslations.it, products: productTranslations.it },
-  ja: { ...ja, countries: countryTranslations.ja, pageEditor: pageEditorTranslations.ja, products: productTranslations.ja },
+  en: { ...en, countries: countryTranslations.en, pageEditor: pageEditorTranslations.en, products: productTranslations.en, partners: partnerTranslations.en },
+  fr: { ...fr, countries: countryTranslations.fr, pageEditor: pageEditorTranslations.fr, products: productTranslations.fr, partners: partnerTranslations.fr },
+  sw: { ...sw, countries: countryTranslations.sw, pageEditor: pageEditorTranslations.sw, products: productTranslations.sw, partners: partnerTranslations.sw },
+  de: { ...de, countries: countryTranslations.de, pageEditor: pageEditorTranslations.de, products: productTranslations.de, partners: partnerTranslations.de },
+  es: { ...es, countries: countryTranslations.es, pageEditor: pageEditorTranslations.es, products: productTranslations.es, partners: partnerTranslations.es },
+  it: { ...it, countries: countryTranslations.it, pageEditor: pageEditorTranslations.it, products: productTranslations.it, partners: partnerTranslations.it },
+  ja: { ...ja, countries: countryTranslations.ja, pageEditor: pageEditorTranslations.ja, products: productTranslations.ja, partners: partnerTranslations.ja },
 };
 
 i18n

@@ -143,4 +143,23 @@
       radial-gradient(ellipse at 80% 20%, hsl(135 100% 50% / 0.02) 0%, transparent 50%),
       hsl(var(--background));
   }
+
+  .partner-marquee {
+    animation-name: partner-marquee;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform;
+  }
+
+  .partner-marquee-paused {
+    animation-play-state: paused;
+  }
+
+  @keyframes partner-marquee {
+    to { transform: translateX(-50%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .partner-marquee { animation: none; }
+  }
 }

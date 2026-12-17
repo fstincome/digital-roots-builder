@@ -15,6 +15,20 @@
       "when": 1793770811063,
       "tag": "0001_sight_products",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797535985902,
+      "tag": "0002_create_partners",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797535997793,
+      "tag": "0003_optimize_partner_access",
+      "breakpoints": true
     }
   ]
 }

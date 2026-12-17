@@ -1,0 +1,11 @@
+DROP POLICY "Public active partners" ON public.partners;
+DROP POLICY "Editors read all partners" ON public.partners;
+DROP POLICY "Editors create partners" ON public.partners;
+DROP POLICY "Editors update partners" ON public.partners;
+DROP POLICY "Admins delete partners" ON public.partners;
+CREATE POLICY "Public active partners" ON public.partners FOR SELECT TO anon USING (is_active);
+CREATE POLICY "Partners select access" ON public.partners FOR SELECT TO authenticated USING (is_active OR (select public.has_role((select auth.uid()), 'admin')) OR (select public.has_role((select auth.uid()), 'editor')));
+CREATE POLICY "Editors create partners" ON public.partners FOR INSERT TO authenticated WITH CHECK (created_by = (select auth.uid()) AND ((select public.has_role((select auth.uid()), 'admin')) OR (select public.has_role((select auth.uid()), 'editor'))));
+CREATE POLICY "Editors update partners" ON public.partners FOR UPDATE TO authenticated USING ((select public.has_role((select auth.uid()), 'admin')) OR (select public.has_role((select auth.uid()), 'editor'))) WITH CHECK ((select public.has_role((select auth.uid()), 'admin')) OR (select public.has_role((select auth.uid()), 'editor')));
+CREATE POLICY "Admins delete partners" ON public.partners FOR DELETE TO authenticated USING ((select public.has_role((select auth.uid()), 'admin')));
+CREATE INDEX partners_created_by_idx ON public.partners (created_by);

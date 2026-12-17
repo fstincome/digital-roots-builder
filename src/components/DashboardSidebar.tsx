@@ -1,4 +1,4 @@
-import { LayoutDashboard, FileText, FolderOpen, Users, LogOut, Home, Briefcase, Tags, Mail, Send, Menu as MenuIcon, UserSquare2 } from "lucide-react";
+import { LayoutDashboard, FileText, FolderOpen, Users, LogOut, Home, Briefcase, Tags, Mail, Send, Menu as MenuIcon, UserSquare2, Handshake } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useAuth } from "@/hooks/useAuth";
 import { useTranslation } from "react-i18next";
@@ -17,6 +17,7 @@ const DashboardSidebar = () => {
   const items = [
     { title: t("dashboard.overview"), url: "/dashboard", icon: LayoutDashboard },
     { title: t("products.title"), url: "/dashboard/produits", icon: Briefcase },
+    { title: t("partners.adminTitle"), url: "/dashboard/partenaires", icon: Handshake },
     { title: t("dashboard.articles"), url: "/dashboard/articles", icon: FileText },
     { title: t("pageEditor.title"), url: "/dashboard/pages", icon: FileText },
     { title: t("dashboard.programs"), url: "/dashboard/programmes", icon: FolderOpen },
