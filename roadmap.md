@@ -1,4 +1,6 @@
 # Tasks
+- [x] Créer le dépliant SIGHT AFRICA A4 paysage recto verso à six faces et vérifier sa mise en page.
+- [x] Ajouter les aperçus et le téléchargement PDF dans l’administration, puis vérifier le téléchargement.
 - [x] Add dashboard-managed partners with secure public visibility rules.
 - [x] Add a multilingual, accessible scrolling partner logo section to the homepage.
 - [x] Verify partner creation, editing, visibility, deletion and homepage display on desktop and mobile.

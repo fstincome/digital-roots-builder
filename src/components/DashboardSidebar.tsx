@@ -12,12 +12,13 @@ const DashboardSidebar = () => {
   const { state } = useSidebar();
   const collapsed = state === "collapsed";
   const { signOut, isAdmin } = useAuth();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const items = [
     { title: t("dashboard.overview"), url: "/dashboard", icon: LayoutDashboard },
     { title: t("products.title"), url: "/dashboard/produits", icon: Briefcase },
     { title: t("partners.adminTitle"), url: "/dashboard/partenaires", icon: Handshake },
+    { title: ({ fr: "Dépliant", en: "Brochure", sw: "Kipeperushi", de: "Broschüre", es: "Folleto", it: "Dépliant", ja: "パンフレット" } as Record<string, string>)[i18n.resolvedLanguage?.split("-")[0] || "en"] || "Brochure", url: "/dashboard/depliant", icon: FileText },
     { title: t("dashboard.articles"), url: "/dashboard/articles", icon: FileText },
     { title: t("pageEditor.title"), url: "/dashboard/pages", icon: FileText },
     { title: t("dashboard.programs"), url: "/dashboard/programmes", icon: FolderOpen },
