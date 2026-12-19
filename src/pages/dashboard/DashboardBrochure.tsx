@@ -11,7 +11,7 @@ const DashboardBrochure = () => (
         <p className="mt-3 text-muted-foreground">Software souverain. Formation d’excellence.</p>
       </div>
       <Button asChild size="lg" className="shrink-0">
-        <a href="/downloads/sight-africa-depliant.pdf" download="SIGHT-AFRICA-Depliant-A4.pdf">
+        <a href="/downloads/sight-africa-depliant.pdf?v=graphic-20261219" download="SIGHT-AFRICA-Depliant-A4.pdf">
           <Download className="mr-2 h-4 w-4" /> Télécharger le PDF
         </a>
       </Button>
@@ -20,7 +20,7 @@ const DashboardBrochure = () => (
       <CardContent className="grid gap-6 p-6 sm:grid-cols-2">
         <div className="flex gap-3">
           <FileText className="mt-1 h-5 w-5 shrink-0 text-primary" />
-          <div><h2 className="font-semibold">Six faces · Trois volets</h2><p className="mt-1 text-sm text-muted-foreground">PDF en français, deux pages A4 paysage (297 × 210 mm). Couverture, services, produits, académie, engagements et contacts.</p></div>
+          <div><h2 className="font-semibold">Six faces · Trois volets</h2><p className="mt-1 text-sm text-muted-foreground">Maquette graphique avec photos et formes, sans liens de produits. PDF en français, deux pages A4 paysage (297 × 210 mm). Couverture, services, produits, académie, engagements et contacts.</p></div>
         </div>
         <div className="flex gap-3">
           <Printer className="mt-1 h-5 w-5 shrink-0 text-primary" />
@@ -29,8 +29,8 @@ const DashboardBrochure = () => (
       </CardContent>
     </Card>
     {[
-      { title: "Recto · Faces extérieures", description: "À gauche : Notre engagement (volet rentrant) · Au centre : Contact · À droite : Couverture", image: "/downloads/sight-africa-recto.png", alt: "Recto du dépliant SIGHT AFRICA : engagements, contact et couverture" },
-      { title: "Verso · Faces intérieures", description: "À gauche : Services · Au centre : Produits SIGHT · À droite : Académie SIGHT", image: "/downloads/sight-africa-verso.png", alt: "Verso du dépliant SIGHT AFRICA : services, produits et formations" },
+      { title: "Recto · Faces extérieures", description: "À gauche : Notre engagement (volet rentrant) · Au centre : Contact · À droite : Couverture", image: "/downloads/sight-africa-recto.png?v=graphic-20261219", alt: "Recto du dépliant SIGHT AFRICA : engagements, contact et couverture" },
+      { title: "Verso · Faces intérieures", description: "À gauche : Services · Au centre : Produits SIGHT · À droite : Académie SIGHT", image: "/downloads/sight-africa-verso.png?v=graphic-20261219", alt: "Verso du dépliant SIGHT AFRICA : services, produits et formations" },
     ].map(side => (
       <section key={side.title} className="space-y-3">
         <h2 className="text-xl font-heading font-semibold">{side.title}</h2>
@@ -38,7 +38,7 @@ const DashboardBrochure = () => (
         <img src={side.image} alt={side.alt} width={1600} height={1132} className="h-auto w-full rounded-xl border border-border shadow-lg" />
       </section>
     ))}
-    <p className="text-sm text-muted-foreground">Version institutionnelle fixe : le PDF ne se met pas à jour automatiquement lorsque les contenus du site sont modifiés.</p>
+    <p className="text-sm text-muted-foreground">Les photos sont des illustrations générées, et ne représentent pas l’équipe SIGHT AFRICA. Version institutionnelle fixe : le PDF ne se met pas à jour automatiquement lorsque les contenus du site sont modifiés.</p>
   </div>
 );
 
